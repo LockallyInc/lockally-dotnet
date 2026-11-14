@@ -9,13 +9,13 @@
     <Authors>Lockally</Authors>
     <Company>Lockally</Company>
     <AssemblyTitle>Lockally SDK</AssemblyTitle>
-    <Description>Official Lockally SDK for .NET: send email and manage domains, mailboxes and webhooks through the Lockally API.</Description>
+    <Description>Official Lockally SDK for .NET: send email and manage mailboxes, domains and webhooks through the Lockally API.</Description>
     <Copyright>Copyright (c) Lockally</Copyright>
     <RootNamespace>Lockally.SDK</RootNamespace>
-    <Version>0.4.0</Version>
+    <Version>0.5.0</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\Lockally.SDK.xml</DocumentationFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/lockallyinc/lockally-dotnet.git</RepositoryUrl>
+    <RepositoryUrl>https://github.com/LockallyInc/lockally-dotnet.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReleaseNotes>Minor update</PackageReleaseNotes>
     <Nullable>enable</Nullable>

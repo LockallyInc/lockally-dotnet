@@ -174,7 +174,6 @@ docs/models/ListSharedMembers200Response.md
 docs/models/ListSuppressions200Response.md
 docs/models/ListTemplates200Response.md
 docs/models/ListUsers200Response.md
-docs/models/ListVacationResponders200Response.md
 docs/models/ListWebhooks200Response.md
 docs/models/Mailbox.md
 docs/models/MailboxGrant.md
@@ -214,7 +213,6 @@ docs/models/SendEmailBatchRequest.md
 docs/models/SendEmailRequest.md
 docs/models/SendEmailRequestAttachmentsInner.md
 docs/models/SendMessage.md
-docs/models/SetVacationResponderRequest.md
 docs/models/SharedMember.md
 docs/models/SignupRequest.md
 docs/models/SimulatedInbound.md
@@ -255,8 +253,6 @@ docs/models/UpdateUserRequest.md
 docs/models/UpdateWebhookRequest.md
 docs/models/User.md
 docs/models/UserEvent.md
-docs/models/VacationParams.md
-docs/models/VacationResponder.md
 docs/models/Webhook.md
 docs/models/Whoami.md
 docs/models/WhoamiKey.md
@@ -436,7 +432,6 @@ src/Lockally.SDK.Test/Model/ListSharedMembers200ResponseTests.cs
 src/Lockally.SDK.Test/Model/ListSuppressions200ResponseTests.cs
 src/Lockally.SDK.Test/Model/ListTemplates200ResponseTests.cs
 src/Lockally.SDK.Test/Model/ListUsers200ResponseTests.cs
-src/Lockally.SDK.Test/Model/ListVacationResponders200ResponseTests.cs
 src/Lockally.SDK.Test/Model/ListWebhooks200ResponseTests.cs
 src/Lockally.SDK.Test/Model/MailboxGrantListTests.cs
 src/Lockally.SDK.Test/Model/MailboxGrantTests.cs
@@ -476,7 +471,6 @@ src/Lockally.SDK.Test/Model/SendEmailBatchRequestTests.cs
 src/Lockally.SDK.Test/Model/SendEmailRequestAttachmentsInnerTests.cs
 src/Lockally.SDK.Test/Model/SendEmailRequestTests.cs
 src/Lockally.SDK.Test/Model/SendMessageTests.cs
-src/Lockally.SDK.Test/Model/SetVacationResponderRequestTests.cs
 src/Lockally.SDK.Test/Model/SharedMemberTests.cs
 src/Lockally.SDK.Test/Model/SignupRequestTests.cs
 src/Lockally.SDK.Test/Model/SimulatedInboundTests.cs
@@ -517,8 +511,6 @@ src/Lockally.SDK.Test/Model/UpdateUserRequestTests.cs
 src/Lockally.SDK.Test/Model/UpdateWebhookRequestTests.cs
 src/Lockally.SDK.Test/Model/UserEventTests.cs
 src/Lockally.SDK.Test/Model/UserTests.cs
-src/Lockally.SDK.Test/Model/VacationParamsTests.cs
-src/Lockally.SDK.Test/Model/VacationResponderTests.cs
 src/Lockally.SDK.Test/Model/WebhookTests.cs
 src/Lockally.SDK.Test/Model/WhoamiKeyTests.cs
 src/Lockally.SDK.Test/Model/WhoamiTenantTests.cs
@@ -720,7 +712,6 @@ src/Lockally.SDK/Model/ListSharedMembers200Response.cs
 src/Lockally.SDK/Model/ListSuppressions200Response.cs
 src/Lockally.SDK/Model/ListTemplates200Response.cs
 src/Lockally.SDK/Model/ListUsers200Response.cs
-src/Lockally.SDK/Model/ListVacationResponders200Response.cs
 src/Lockally.SDK/Model/ListWebhooks200Response.cs
 src/Lockally.SDK/Model/Mailbox.cs
 src/Lockally.SDK/Model/MailboxGrant.cs
@@ -760,7 +751,6 @@ src/Lockally.SDK/Model/SendEmailBatchRequest.cs
 src/Lockally.SDK/Model/SendEmailRequest.cs
 src/Lockally.SDK/Model/SendEmailRequestAttachmentsInner.cs
 src/Lockally.SDK/Model/SendMessage.cs
-src/Lockally.SDK/Model/SetVacationResponderRequest.cs
 src/Lockally.SDK/Model/SharedMember.cs
 src/Lockally.SDK/Model/SignupRequest.cs
 src/Lockally.SDK/Model/SimulatedInbound.cs
@@ -801,8 +791,6 @@ src/Lockally.SDK/Model/UpdateUserRequest.cs
 src/Lockally.SDK/Model/UpdateWebhookRequest.cs
 src/Lockally.SDK/Model/User.cs
 src/Lockally.SDK/Model/UserEvent.cs
-src/Lockally.SDK/Model/VacationParams.cs
-src/Lockally.SDK/Model/VacationResponder.cs
 src/Lockally.SDK/Model/Webhook.cs
 src/Lockally.SDK/Model/Whoami.cs
 src/Lockally.SDK/Model/WhoamiKey.cs

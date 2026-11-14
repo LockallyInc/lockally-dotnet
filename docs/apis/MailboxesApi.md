@@ -7,16 +7,12 @@ All URIs are relative to *https://api.lockally.com*
 | [**AddSharedMember**](MailboxesApi.md#addsharedmember) | **POST** /v1/mailboxes/{email}/members | Add a shared mailbox member |
 | [**CreateMailbox**](MailboxesApi.md#createmailbox) | **POST** /v1/mailboxes | Create a mailbox |
 | [**DeleteMailbox**](MailboxesApi.md#deletemailbox) | **DELETE** /v1/mailboxes/{email} | Soft-delete a mailbox |
-| [**DeleteVacationResponder**](MailboxesApi.md#deletevacationresponder) | **DELETE** /v1/mailboxes/{email}/vacation | Remove the vacation responder |
 | [**DownloadMailboxExport**](MailboxesApi.md#downloadmailboxexport) | **GET** /v1/mailboxes/{email}/export/download | Download a previously-issued mailbox export |
 | [**ExportMailbox**](MailboxesApi.md#exportmailbox) | **POST** /v1/mailboxes/{email}/export | Request a mailbox export |
 | [**GetMailbox**](MailboxesApi.md#getmailbox) | **GET** /v1/mailboxes/{email} | Get a mailbox |
-| [**GetVacationResponder**](MailboxesApi.md#getvacationresponder) | **GET** /v1/mailboxes/{email}/vacation | Get the vacation responder |
 | [**ListMailboxes**](MailboxesApi.md#listmailboxes) | **GET** /v1/mailboxes | List mailboxes |
 | [**ListSharedMembers**](MailboxesApi.md#listsharedmembers) | **GET** /v1/mailboxes/{email}/members | List shared mailbox members |
-| [**ListVacationResponders**](MailboxesApi.md#listvacationresponders) | **GET** /v1/vacation | List all vacation responders |
 | [**RemoveSharedMember**](MailboxesApi.md#removesharedmember) | **DELETE** /v1/mailboxes/{email}/members/{memberEmail} | Remove a shared mailbox member |
-| [**SetVacationResponder**](MailboxesApi.md#setvacationresponder) | **PUT** /v1/mailboxes/{email}/vacation | Set the vacation responder |
 | [**UpdateMailbox**](MailboxesApi.md#updatemailbox) | **PATCH** /v1/mailboxes/{email} | Update a mailbox |
 
 <a id="addsharedmember"></a>
@@ -139,44 +135,6 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="deletevacationresponder"></a>
-# **DeleteVacationResponder**
-> void DeleteVacationResponder (string email)
-
-Remove the vacation responder
-
-Idempotent, 204 whether or not a row existed.
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **email** | **string** |  |  |
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/problem+json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **204** | Deleted. |  -  |
-| **401** | Missing, malformed, or invalid API key. |  -  |
-| **403** | API key lacks the required scope. |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
 <a id="downloadmailboxexport"></a>
 # **DownloadMailboxExport**
 > System.IO.Stream DownloadMailboxExport (string email, string token)
@@ -293,45 +251,6 @@ Get a mailbox
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="getvacationresponder"></a>
-# **GetVacationResponder**
-> VacationResponder GetVacationResponder (string email)
-
-Get the vacation responder
-
-Returns the stored vacation rule or 404 if none is set.
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **email** | **string** |  |  |
-
-### Return type
-
-[**VacationResponder**](VacationResponder.md)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json, application/problem+json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Vacation responder. |  -  |
-| **401** | Missing, malformed, or invalid API key. |  -  |
-| **403** | API key lacks the required scope. |  -  |
-| **404** | Resource not found under the calling tenant. |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
 <a id="listmailboxes"></a>
 # **ListMailboxes**
 > ListMailboxes200Response ListMailboxes (int limit = null)
@@ -407,40 +326,6 @@ List shared mailbox members
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="listvacationresponders"></a>
-# **ListVacationResponders**
-> ListVacationResponders200Response ListVacationResponders ()
-
-List all vacation responders
-
-Returns every vacation responder for the calling tenant.
-
-
-### Parameters
-This endpoint does not need any parameter.
-### Return type
-
-[**ListVacationResponders200Response**](ListVacationResponders200Response.md)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json, application/problem+json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | List. |  -  |
-| **401** | Missing, malformed, or invalid API key. |  -  |
-| **403** | API key lacks the required scope. |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
 <a id="removesharedmember"></a>
 # **RemoveSharedMember**
 > void RemoveSharedMember (string email, string memberEmail)
@@ -473,47 +358,6 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | No content |  -  |
-| **401** | Missing, malformed, or invalid API key. |  -  |
-| **403** | API key lacks the required scope. |  -  |
-| **404** | Resource not found under the calling tenant. |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
-<a id="setvacationresponder"></a>
-# **SetVacationResponder**
-> VacationResponder SetVacationResponder (string email, SetVacationResponderRequest setVacationResponderRequest)
-
-Set the vacation responder
-
-Upsert, same endpoint creates or replaces the rule. Clears `synced_at`; the rule is staged until a later sync pushes it to the mail server. 
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **email** | **string** |  |  |
-| **setVacationResponderRequest** | [**SetVacationResponderRequest**](SetVacationResponderRequest.md) |  |  |
-
-### Return type
-
-[**VacationResponder**](VacationResponder.md)
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json, application/problem+json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Saved. |  -  |
-| **400** | Malformed request. |  -  |
 | **401** | Missing, malformed, or invalid API key. |  -  |
 | **403** | API key lacks the required scope. |  -  |
 | **404** | Resource not found under the calling tenant. |  -  |

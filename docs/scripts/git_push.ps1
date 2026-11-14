@@ -1,6 +1,6 @@
 param(
     [Parameter()][Alias("g")][String]$GitHost = "github.com",
-    [Parameter()][Alias("u")][String]$GitUserId = "lockallyinc",
+    [Parameter()][Alias("u")][String]$GitUserId = "LockallyInc",
     [Parameter()][Alias("r")][String]$GitRepoId = "lockally-dotnet",
     [Parameter()][Alias("m")][string]$Message = "Minor update",
     [Parameter()][Alias("h")][switch]$Help

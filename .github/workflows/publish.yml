@@ -1,12 +1,23 @@
 # Release workflow for the .NET SDK (NuGet package `Lockally.SDK`).
 #
-# TEMPLATE — inert in this monorepo. Copy to `.github/workflows/publish.yml` in
+# TEMPLATE, inert in this monorepo. Copy to `.github/workflows/publish.yml` in
 # the SDK's own repo (generated `sdk/csharp/` tree, pushed to
 # github.com/lockallyinc/lockally-dotnet). Tag-driven: push `vX.Y.Z`.
 #
-# One-time setup:
-#   - Add repo secret NUGET_API_KEY = a NuGet API key scoped to push
-#     `Lockally.SDK` (nuget.org → API Keys). Claude never handles this token.
+# One-time setup (OIDC trusted publishing, so NO API key and no long-lived secret):
+#   - On nuget.org → your username → Trusted Publishing → add a policy:
+#       Repository Owner: LockallyInc
+#       Repository:       lockally-dotnet
+#       Workflow File:    publish.yml      (file name only, no .github/workflows/)
+#       Environment:      leave empty (this workflow declares none)
+#       Scope:            push new versions of Lockally.SDK
+#   - Add repository VARIABLE (not secret) NUGET_USER = the nuget.org profile name
+#     that owns the policy, not an email address. An account name is not a
+#     credential; the policy decides what it may do.
+#   - A policy created against a private repo is "pending full activation" for 7
+#     days and becomes permanent on the first successful publish.
+#   Claude never handles these credentials: the policy is registered by the
+#   account owner on nuget.org, and no value from it is ever stored here.
 name: Publish NuGet
 
 on:
@@ -15,6 +26,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # OIDC trusted publishing (no stored API key)
 
 jobs:
   publish:
@@ -26,7 +38,26 @@ jobs:
           dotnet-version: '8.x'
       - run: dotnet build src/Lockally.SDK/Lockally.SDK.csproj -c Release
       - run: dotnet pack src/Lockally.SDK/Lockally.SDK.csproj -c Release -o dist
+      # The exchanged key lives one hour, so log in after packing, not before.
+      - name: NuGet login (OIDC, short-lived key)
+        id: login
+        uses: NuGet/login@v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+      # Both halves of the exchange are checked here rather than left to a
+      # confusing 401 from the push: an unset NUGET_USER and a token that matched
+      # no policy are different problems with different fixes.
       - name: Push to NuGet
-        run: dotnet nuget push "dist/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_USER: ${{ vars.NUGET_USER }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          if [ -z "${NUGET_USER:-}" ]; then
+            echo "::error::repository variable NUGET_USER is unset, so NuGet/login had no account to exchange for. Set it to the nuget.org profile name that owns the trusted publishing policy (Settings → Variables → Actions)."
+            exit 1
+          fi
+          if [ -z "${NUGET_API_KEY:-}" ]; then
+            echo "::error::NuGet/login returned no API key: the OIDC token matched no trusted publishing policy on nuget.org. Check owner LockallyInc, repository ${GITHUB_REPOSITORY#*/}, workflow file publish.yml, no environment, and that the policy still covers Lockally.SDK."
+            exit 1
+          fi
+          dotnet nuget push "dist/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
