@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**From** | **string** |  | 
+**From** | **string** | Sender address, alone or as &#x60;Acme Orders &lt;orders@acme.com&gt;&#x60;. | 
 **To** | **List&lt;string&gt;** |  | 
+**FromName** | **string** | Display name shown next to &#x60;from&#x60;. Must match a name given in &#x60;from&#x60;. Cannot contain &#x60;@&#x60; or control characters. | [optional] 
 **Cc** | **List&lt;string&gt;** |  | [optional] 
 **Bcc** | **List&lt;string&gt;** |  | [optional] 
 **Subject** | **string** |  | [optional] 

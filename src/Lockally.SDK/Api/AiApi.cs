@@ -67,7 +67,7 @@ namespace Lockally.SDK.Api
         /// Buy prepaid AI units
         /// </summary>
         /// <remarks>
-        /// Body: {\&quot;bundle\&quot;: \&quot;100|500|2000\&quot;}. One classification &#x3D; one unit; bundles expire after 6 months. Admin session required. 503 until Paystack billing is configured.
+        /// Body: {\&quot;bundle\&quot;: \&quot;300|1500|6000\&quot;}. One classification &#x3D; one unit; bundles expire after 3 months. Admin session required. 503 until Paystack billing is configured; 409 while prepaid AI units are not available on this server.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -78,7 +78,7 @@ namespace Lockally.SDK.Api
         /// Buy prepaid AI units
         /// </summary>
         /// <remarks>
-        /// Body: {\&quot;bundle\&quot;: \&quot;100|500|2000\&quot;}. One classification &#x3D; one unit; bundles expire after 6 months. Admin session required. 503 until Paystack billing is configured.
+        /// Body: {\&quot;bundle\&quot;: \&quot;300|1500|6000\&quot;}. One classification &#x3D; one unit; bundles expire after 3 months. Admin session required. 503 until Paystack billing is configured; 409 while prepaid AI units are not available on this server.
         /// </remarks>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ICreateAiUnitsCheckoutApiResponse"/>?&gt;</returns>
@@ -623,7 +623,7 @@ namespace Lockally.SDK.Api
         partial void OnErrorCreateAiUnitsCheckout(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar);
 
         /// <summary>
-        /// Buy prepaid AI units Body: {\&quot;bundle\&quot;: \&quot;100|500|2000\&quot;}. One classification &#x3D; one unit; bundles expire after 6 months. Admin session required. 503 until Paystack billing is configured.
+        /// Buy prepaid AI units Body: {\&quot;bundle\&quot;: \&quot;300|1500|6000\&quot;}. One classification &#x3D; one unit; bundles expire after 3 months. Admin session required. 503 until Paystack billing is configured; 409 while prepaid AI units are not available on this server.
         /// </summary>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ICreateAiUnitsCheckoutApiResponse"/>&gt;</returns>
@@ -640,7 +640,7 @@ namespace Lockally.SDK.Api
         }
 
         /// <summary>
-        /// Buy prepaid AI units Body: {\&quot;bundle\&quot;: \&quot;100|500|2000\&quot;}. One classification &#x3D; one unit; bundles expire after 6 months. Admin session required. 503 until Paystack billing is configured.
+        /// Buy prepaid AI units Body: {\&quot;bundle\&quot;: \&quot;300|1500|6000\&quot;}. One classification &#x3D; one unit; bundles expire after 3 months. Admin session required. 503 until Paystack billing is configured; 409 while prepaid AI units are not available on this server.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

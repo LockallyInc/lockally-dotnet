@@ -34,8 +34,9 @@ namespace Lockally.SDK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SendMessage" /> class.
         /// </summary>
-        /// <param name="from">from</param>
+        /// <param name="from">Sender address, alone or as &#x60;Acme Orders &lt;orders@acme.com&gt;&#x60;.</param>
         /// <param name="to">to</param>
+        /// <param name="fromName">Display name shown next to &#x60;from&#x60;. Must match a name given in &#x60;from&#x60;. Cannot contain &#x60;@&#x60; or control characters.</param>
         /// <param name="cc">cc</param>
         /// <param name="bcc">bcc</param>
         /// <param name="subject">subject</param>
@@ -50,10 +51,11 @@ namespace Lockally.SDK.Model
         /// <param name="sendAt">sendAt</param>
         /// <param name="attachments">attachments</param>
         [JsonConstructor]
-        public SendMessage(string from, List<string> to, Option<List<string>?> cc = default, Option<List<string>?> bcc = default, Option<string?> subject = default, Option<string?> text = default, Option<string?> html = default, Option<Dictionary<string, string>?> headers = default, Option<string?> replyTo = default, Option<string?> replyToName = default, Option<bool?> unsubscribe = default, Option<Guid?> templateId = default, Option<Dictionary<string, string>?> variables = default, Option<DateTime?> sendAt = default, Option<List<SendEmailRequestAttachmentsInner>?> attachments = default)
+        public SendMessage(string from, List<string> to, Option<string?> fromName = default, Option<List<string>?> cc = default, Option<List<string>?> bcc = default, Option<string?> subject = default, Option<string?> text = default, Option<string?> html = default, Option<Dictionary<string, string>?> headers = default, Option<string?> replyTo = default, Option<string?> replyToName = default, Option<bool?> unsubscribe = default, Option<Guid?> templateId = default, Option<Dictionary<string, string>?> variables = default, Option<DateTime?> sendAt = default, Option<List<SendEmailRequestAttachmentsInner>?> attachments = default)
         {
             From = from;
             To = to;
+            FromNameOption = fromName;
             CcOption = cc;
             BccOption = bcc;
             SubjectOption = subject;
@@ -73,8 +75,9 @@ namespace Lockally.SDK.Model
         partial void OnCreated();
 
         /// <summary>
-        /// Gets or Sets From
+        /// Sender address, alone or as &#x60;Acme Orders &lt;orders@acme.com&gt;&#x60;.
         /// </summary>
+        /// <value>Sender address, alone or as &#x60;Acme Orders &lt;orders@acme.com&gt;&#x60;.</value>
         [JsonPropertyName("from")]
         public string From { get; set; }
 
@@ -83,6 +86,20 @@ namespace Lockally.SDK.Model
         /// </summary>
         [JsonPropertyName("to")]
         public List<string> To { get; set; }
+
+        /// <summary>
+        /// Used to track the state of FromName
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> FromNameOption { get; private set; }
+
+        /// <summary>
+        /// Display name shown next to &#x60;from&#x60;. Must match a name given in &#x60;from&#x60;. Cannot contain &#x60;@&#x60; or control characters.
+        /// </summary>
+        /// <value>Display name shown next to &#x60;from&#x60;. Must match a name given in &#x60;from&#x60;. Cannot contain &#x60;@&#x60; or control characters.</value>
+        [JsonPropertyName("from_name")]
+        public string? FromName { get { return this.FromNameOption.Value; } set { this.FromNameOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Cc
@@ -265,6 +282,7 @@ namespace Lockally.SDK.Model
             sb.Append("class SendMessage {\n");
             sb.Append("  From: ").Append(From).Append("\n");
             sb.Append("  To: ").Append(To).Append("\n");
+            sb.Append("  FromName: ").Append(FromName).Append("\n");
             sb.Append("  Cc: ").Append(Cc).Append("\n");
             sb.Append("  Bcc: ").Append(Bcc).Append("\n");
             sb.Append("  Subject: ").Append(Subject).Append("\n");
@@ -289,6 +307,12 @@ namespace Lockally.SDK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // FromName (string) maxLength
+            if (this.FromName != null && this.FromName.Length > 200)
+            {
+                yield return new ValidationResult("Invalid value for FromName, length must be less than 200.", new [] { "FromName" });
+            }
+
             yield break;
         }
     }
@@ -322,6 +346,7 @@ namespace Lockally.SDK.Model
 
             Option<string?> from = default;
             Option<List<string>?> to = default;
+            Option<string?> fromName = default;
             Option<List<string>?> cc = default;
             Option<List<string>?> bcc = default;
             Option<string?> subject = default;
@@ -356,6 +381,9 @@ namespace Lockally.SDK.Model
                             break;
                         case "to":
                             to = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "from_name":
+                            fromName = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "cc":
                             cc = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -414,6 +442,9 @@ namespace Lockally.SDK.Model
             if (to.IsSet && to.Value == null)
                 throw new ArgumentNullException(nameof(to), "Property is not nullable for class SendMessage.");
 
+            if (fromName.IsSet && fromName.Value == null)
+                throw new ArgumentNullException(nameof(fromName), "Property is not nullable for class SendMessage.");
+
             if (cc.IsSet && cc.Value == null)
                 throw new ArgumentNullException(nameof(cc), "Property is not nullable for class SendMessage.");
 
@@ -453,7 +484,7 @@ namespace Lockally.SDK.Model
             if (attachments.IsSet && attachments.Value == null)
                 throw new ArgumentNullException(nameof(attachments), "Property is not nullable for class SendMessage.");
 
-            return new SendMessage(from.Value!, to.Value!, cc, bcc, subject, text, html, headers, replyTo, replyToName, unsubscribe, templateId, variables, sendAt, attachments);
+            return new SendMessage(from.Value!, to.Value!, fromName, cc, bcc, subject, text, html, headers, replyTo, replyToName, unsubscribe, templateId, variables, sendAt, attachments);
         }
 
         /// <summary>
@@ -485,6 +516,9 @@ namespace Lockally.SDK.Model
 
             if (sendMessage.To == null)
                 throw new ArgumentNullException(nameof(sendMessage.To), "Property is required for class SendMessage.");
+
+            if (sendMessage.FromNameOption.IsSet && sendMessage.FromName == null)
+                throw new ArgumentNullException(nameof(sendMessage.FromName), "Property is required for class SendMessage.");
 
             if (sendMessage.CcOption.IsSet && sendMessage.Cc == null)
                 throw new ArgumentNullException(nameof(sendMessage.Cc), "Property is required for class SendMessage.");
@@ -520,6 +554,9 @@ namespace Lockally.SDK.Model
 
             writer.WritePropertyName("to");
             JsonSerializer.Serialize(writer, sendMessage.To, jsonSerializerOptions);
+            if (sendMessage.FromNameOption.IsSet)
+                writer.WriteString("from_name", sendMessage.FromName);
+
             if (sendMessage.CcOption.IsSet)
             {
                 writer.WritePropertyName("cc");

@@ -86,69 +86,74 @@ namespace Lockally.SDK.Model
             Inboxesread = 6,
 
             /// <summary>
+            /// Enum Inboxesdraft for value: inboxes:draft
+            /// </summary>
+            Inboxesdraft = 7,
+
+            /// <summary>
             /// Enum Inboxeswrite for value: inboxes:write
             /// </summary>
-            Inboxeswrite = 7,
+            Inboxeswrite = 8,
 
             /// <summary>
             /// Enum Sendread for value: send:read
             /// </summary>
-            Sendread = 8,
+            Sendread = 9,
 
             /// <summary>
             /// Enum Sendwrite for value: send:write
             /// </summary>
-            Sendwrite = 9,
+            Sendwrite = 10,
 
             /// <summary>
             /// Enum Templatesread for value: templates:read
             /// </summary>
-            Templatesread = 10,
+            Templatesread = 11,
 
             /// <summary>
             /// Enum Templateswrite for value: templates:write
             /// </summary>
-            Templateswrite = 11,
+            Templateswrite = 12,
 
             /// <summary>
             /// Enum Suppressionsread for value: suppressions:read
             /// </summary>
-            Suppressionsread = 12,
+            Suppressionsread = 13,
 
             /// <summary>
             /// Enum Suppressionswrite for value: suppressions:write
             /// </summary>
-            Suppressionswrite = 13,
+            Suppressionswrite = 14,
 
             /// <summary>
             /// Enum Webhooksread for value: webhooks:read
             /// </summary>
-            Webhooksread = 14,
+            Webhooksread = 15,
 
             /// <summary>
             /// Enum Webhookswrite for value: webhooks:write
             /// </summary>
-            Webhookswrite = 15,
+            Webhookswrite = 16,
 
             /// <summary>
             /// Enum Domainsread for value: domains:read
             /// </summary>
-            Domainsread = 16,
+            Domainsread = 17,
 
             /// <summary>
             /// Enum Domainswrite for value: domains:write
             /// </summary>
-            Domainswrite = 17,
+            Domainswrite = 18,
 
             /// <summary>
             /// Enum Migrationsread for value: migrations:read
             /// </summary>
-            Migrationsread = 18,
+            Migrationsread = 19,
 
             /// <summary>
             /// Enum Migrationswrite for value: migrations:write
             /// </summary>
-            Migrationswrite = 19
+            Migrationswrite = 20
         }
 
         /// <summary>
@@ -176,6 +181,9 @@ namespace Lockally.SDK.Model
 
             if (value.Equals("inboxes:read"))
                 return ScopesEnum.Inboxesread;
+
+            if (value.Equals("inboxes:draft"))
+                return ScopesEnum.Inboxesdraft;
 
             if (value.Equals("inboxes:write"))
                 return ScopesEnum.Inboxeswrite;
@@ -244,6 +252,9 @@ namespace Lockally.SDK.Model
             if (value.Equals("inboxes:read"))
                 return ScopesEnum.Inboxesread;
 
+            if (value.Equals("inboxes:draft"))
+                return ScopesEnum.Inboxesdraft;
+
             if (value.Equals("inboxes:write"))
                 return ScopesEnum.Inboxeswrite;
 
@@ -311,6 +322,9 @@ namespace Lockally.SDK.Model
 
             if (value == ScopesEnum.Inboxesread)
                 return "inboxes:read";
+
+            if (value == ScopesEnum.Inboxesdraft)
+                return "inboxes:draft";
 
             if (value == ScopesEnum.Inboxeswrite)
                 return "inboxes:write";

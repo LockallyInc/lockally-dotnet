@@ -73,6 +73,15 @@ namespace Lockally.SDK.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'FromName'
+        /// </summary>
+        [Fact]
+        public void FromNameTest()
+        {
+            // TODO unit test for the property 'FromName'
+        }
+
+        /// <summary>
         /// Test the property 'Cc'
         /// </summary>
         [Fact]
